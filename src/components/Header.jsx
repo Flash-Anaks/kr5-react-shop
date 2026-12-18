@@ -1,24 +1,79 @@
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import {
+  AppBar,
+  Badge,
+  Box,
+  Button,
+  Toolbar,
+  Typography
+} from '@mui/material';
 import { NavLink } from 'react-router-dom';
 
+const navButtonSx = {
+  color: 'inherit',
+  '&.active': {
+    backgroundColor: 'rgba(255, 255, 255, 0.16)'
+  }
+};
+
 function Header() {
-  const getLinkClassName = ({ isActive }) =>
-    isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link';
+  const getActiveClassName = ({ isActive }) => (isActive ? 'active' : '');
 
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <div className="site-header__brand">
-          <h1>React Shop</h1>
-          <p>Учебный интернет-магазин на React.</p>
-        </div>
-        <nav className="site-nav" aria-label="Основная навигация">
-          <NavLink to="/" className={getLinkClassName} end>Главная</NavLink>
-          <NavLink to="/catalog" className={getLinkClassName}>Каталог</NavLink>
-          <NavLink to="/order" className={getLinkClassName}>Заявка</NavLink>
-          <NavLink to="/cart" className={getLinkClassName}>Корзина</NavLink>
-        </nav>
-      </div>
-    </header>
+    <AppBar position="static">
+      <Toolbar sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+        <Box sx={{ flexGrow: 1 }}>
+          <Typography variant="h6" component="h1">
+            React Shop
+          </Typography>
+          <Typography variant="body2" sx={{ opacity: 0.85 }}>
+            Учебный интернет-магазин на React
+          </Typography>
+        </Box>
+
+        <Button
+          component={NavLink}
+          to="/"
+          end
+          className={getActiveClassName}
+          sx={navButtonSx}
+        >
+          Главная
+        </Button>
+
+        <Button
+          component={NavLink}
+          to="/catalog"
+          className={getActiveClassName}
+          sx={navButtonSx}
+        >
+          Каталог
+        </Button>
+
+        <Button
+          component={NavLink}
+          to="/order"
+          className={getActiveClassName}
+          sx={navButtonSx}
+        >
+          Заявка
+        </Button>
+
+        <Button
+          component={NavLink}
+          to="/cart"
+          className={getActiveClassName}
+          sx={navButtonSx}
+          startIcon={
+            <Badge badgeContent={0} color="secondary" showZero>
+              <ShoppingCartIcon />
+            </Badge>
+          }
+        >
+          Корзина
+        </Button>
+      </Toolbar>
+    </AppBar>
   );
 }
 
