@@ -32,3 +32,12 @@ npm run dev
 - Ошибки выводятся в интерфейсе без `alert()`.
 - Черновик формы восстанавливается и сохраняется в `localStorage`.
 - Счётчик добавлений сохраняется в `localStorage`.
+
+## Практическая работа №22
+
+- Установлен `react-router-dom`.
+- Приложение обёрнуто в `BrowserRouter`.
+- Настроены `Routes` и `Route`.
+- Созданы `HomePage`, `ProductPage`, `CartPage` и `NotFoundPage`.
+- Реализован маршрут `/catalog/:productId` через `useParams`.
+- Навигация использует `Link` и `NavLink`.
