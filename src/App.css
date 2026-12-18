@@ -1,5 +1,5 @@
-.app { min-height: 100vh; color: #1f2937; background-color: #f8fafc; }
-.site-header { padding: 32px 16px; background-color: #111827; color: #fff; }
+.app { min-height: 100vh; color: #1f2937; background: #f8fafc; }
+.site-header { padding: 32px 16px; background: #111827; color: #fff; }
 .site-header__inner, .app-main { width: min(100% - 32px, 1100px); margin-inline: auto; }
 .site-header h1 { margin: 0 0 8px; }
 .site-header p { margin: 0; color: #d1d5db; }
@@ -21,4 +21,18 @@
 .catalog-controls__input, .catalog-controls__select { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #9ca3af; border-radius: 8px; }
 .product-card__button { margin-top: auto; padding: 10px 12px; font: inherit; color: #fff; background: #2563eb; border: 0; border-radius: 8px; cursor: pointer; }
 .product-card__button:disabled { color: #6b7280; background: #e5e7eb; cursor: not-allowed; }
+.order-page { display: grid; gap: 24px; margin-top: 32px; }
+.order-page__header { display: grid; gap: 8px; }
+.order-page__header h2, .order-page__header p { margin: 0; }
+.order-form { display: grid; gap: 16px; padding: 20px; background: #fff; border: 1px solid #d1d5db; border-radius: 12px; }
+.form-field { display: grid; gap: 6px; }
+.form-field__label { font-weight: 600; }
+.form-field__control { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #9ca3af; border-radius: 8px; }
+.form-field__control--error { border-color: #b91c1c; }
+.form-field__error { margin: 0; color: #b91c1c; font-size: 14px; }
+.order-form__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.order-form__submit, .order-form__reset { padding: 10px 14px; font: inherit; border-radius: 8px; cursor: pointer; }
+.order-form__submit { color: #fff; background: #2563eb; border: 0; }
+.order-form__reset { color: #1f2937; background: #fff; border: 1px solid #9ca3af; }
+.form-message { margin: 0; padding: 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; }
 @media (max-width: 768px) { .catalog-controls { grid-template-columns: 1fr; } }
