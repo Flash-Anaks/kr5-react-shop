@@ -41,3 +41,13 @@ npm run dev
 - Созданы `HomePage`, `ProductPage`, `CartPage` и `NotFoundPage`.
 - Реализован маршрут `/catalog/:productId` через `useParams`.
 - Навигация использует `Link` и `NavLink`.
+
+## Практическая работа №23
+
+- Создан `public/products.json`.
+- Создан API-слой `src/api/productsApi.js`.
+- Реализованы `requestJson`, `getProducts`, `getProductById`.
+- Каталог и страница товара загружают данные через API-слой.
+- Добавлены состояния загрузки и ошибки, повторная загрузка.
+- Используется `AbortController`.
+- Источник данных — mock-файл `public/products.json`.
