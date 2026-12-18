@@ -13,9 +13,11 @@ import {
   Typography
 } from '@mui/material';
 import { getProductById } from '../api/productsApi';
+import { useCart } from '../context/CartContext';
 
 function ProductPage() {
   const { productId } = useParams();
+  const { addToCart } = useCart();
 
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -148,9 +150,19 @@ function ProductPage() {
             <Typography variant="h5" component="p" sx={{ mb: 2 }}>
               {product.price.toLocaleString('ru-RU')} руб.
             </Typography>
-            <Button component={Link} to="/order" variant="contained">
-              Оставить заявку
-            </Button>
+            <Stack direction="row" spacing={2} flexWrap="wrap">
+                <Button
+                    variant="contained"
+                    disabled={!product.isAvailable}
+                    onClick={() => addToCart(product)}
+                >
+                    Добавить в корзину
+                </Button>
+
+                <Button component={Link} to="/order" variant="outlined">
+                    Оставить заявку
+                </Button>
+            </Stack>
           </CardContent>
         </Card>
       </Stack>

@@ -8,6 +8,7 @@ import {
   Typography
 } from '@mui/material';
 import { NavLink } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 const navButtonSx = {
   color: 'inherit',
@@ -17,6 +18,7 @@ const navButtonSx = {
 };
 
 function Header() {
+  const { totalCount } = useCart();
   const getActiveClassName = ({ isActive }) => (isActive ? 'active' : '');
 
   return (
@@ -31,31 +33,18 @@ function Header() {
           </Typography>
         </Box>
 
-        <Button
-          component={NavLink}
-          to="/"
-          end
-          className={getActiveClassName}
-          sx={navButtonSx}
-        >
+        <Button component={NavLink} to="/" end
+          className={getActiveClassName} sx={navButtonSx}>
           Главная
         </Button>
 
-        <Button
-          component={NavLink}
-          to="/catalog"
-          className={getActiveClassName}
-          sx={navButtonSx}
-        >
+        <Button component={NavLink} to="/catalog"
+          className={getActiveClassName} sx={navButtonSx}>
           Каталог
         </Button>
 
-        <Button
-          component={NavLink}
-          to="/order"
-          className={getActiveClassName}
-          sx={navButtonSx}
-        >
+        <Button component={NavLink} to="/order"
+          className={getActiveClassName} sx={navButtonSx}>
           Заявка
         </Button>
 
@@ -65,7 +54,7 @@ function Header() {
           className={getActiveClassName}
           sx={navButtonSx}
           startIcon={
-            <Badge badgeContent={0} color="secondary" showZero>
+            <Badge badgeContent={totalCount} color="secondary" showZero>
               <ShoppingCartIcon />
             </Badge>
           }

@@ -4,14 +4,15 @@ import {
   Box,
   Button,
   CircularProgress,
+  Snackbar,
   Typography
 } from '@mui/material';
+
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
 import { getProducts } from '../api/productsApi';
 import { getPreparedProducts } from '../utils/productUtils';
-
-const ADDED_COUNT_STORAGE_KEY = 'kr5-react-shop-added-count';
+import { useCart } from '../context/CartContext';
 
 function CatalogPage() {
   const [products, setProducts] = useState([]);
@@ -22,15 +23,9 @@ function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
+  const [notification, setNotification] = useState('');
 
-  const [addedCount, setAddedCount] = useState(() => {
-    const savedCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
-    return Number(savedCount) || 0;
-  });
-
-  useEffect(() => {
-    localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
-  }, [addedCount]);
+  const { addToCart, totalCount } = useCart();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,9 +52,7 @@ function CatalogPage() {
 
     loadProducts();
 
-    return () => {
-      controller.abort();
-    };
+    return () => controller.abort();
   }, [reloadKey]);
 
   function handleRetry() {
@@ -67,8 +60,8 @@ function CatalogPage() {
   }
 
   function handleAddToCart(product) {
-    console.log(`Товар добавлен: ${product.title}`);
-    setAddedCount((prevCount) => prevCount + 1);
+    addToCart(product);
+    setNotification(`${product.title} добавлен в корзину`);
   }
 
   if (isLoading) {
@@ -89,7 +82,7 @@ function CatalogPage() {
           <Alert severity="error">
             Не удалось загрузить каталог: {error}
           </Alert>
-          <Button variant="contained" type="button" onClick={handleRetry}>
+          <Button variant="contained" onClick={handleRetry}>
             Попробовать снова
           </Button>
         </Box>
@@ -115,7 +108,7 @@ function CatalogPage() {
             Найдено товаров: <strong>{visibleProducts.length}</strong>
           </Typography>
           <Typography>
-            Добавлено товаров: <strong>{addedCount}</strong>
+            В корзине: <strong>{totalCount}</strong>
           </Typography>
         </Box>
 
@@ -133,6 +126,13 @@ function CatalogPage() {
           onAddToCart={handleAddToCart}
         />
       </Box>
+
+      <Snackbar
+        open={Boolean(notification)}
+        autoHideDuration={2500}
+        onClose={() => setNotification('')}
+        message={notification}
+      />
     </main>
   );
 }
